@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Little Corner — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Caveat:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ── RESET & ROOT ───────────────────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F5EFE6;
+            --warm: #E8D5C0;
+            --caramel: #C9A882;
+            --mocha: #8B6047;
+            --espresso: #4A2E1A;
+            --forest: #5C6B4A;
+            --sage: #A5B596;
+            --blush: #D4A5A5;
+            --ivory: #FAF6F0;
+
+            --ff-display: 'Playfair Display', Georgia, serif;
+            --ff-body: 'DM Sans', sans-serif;
+            --ff-hand: 'Caveat', cursive;
+
+            --transition: .35s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--espresso);
+            font-family: var(--ff-body);
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ── CUSTOM CURSOR ──────────────────────────────────────────── */
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 14px;
+            height: 14px;
+            background: var(--mocha);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease, width .2s, height .2s, background .2s;
+            mix-blend-mode: multiply;
+        }
+
+        .cursor.hovered {
+            width: 30px;
+            height: 30px;
+            background: var(--caramel);
+            opacity: .7;
+        }
+
+        /* ── NAV ────────────────────────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(12px);
+            background: rgba(245, 239, 230, .75);
+            border-bottom: 1px solid rgba(201, 168, 130, .25);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .nav-logo {
+            font-family: var(--ff-hand);
+            font-size: 1.5rem;
+            color: var(--mocha);
+            text-decoration: none;
+            letter-spacing: .02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: .85rem;
+            font-weight: 500;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--espresso);
+            opacity: .7;
+            transition: opacity var(--transition), color var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--caramel);
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--mocha);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ── HERO SECTION ───────────────────────────────────────────── */
+        #home {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 7rem 5rem 4rem;
+            gap: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative background blobs */
+        #home::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 55%;
+            height: 80%;
+            background: radial-gradient(ellipse at center, rgba(201, 168, 130, .18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: -5%;
+            left: 0%;
+            width: 40%;
+            height: 50%;
+            background: radial-gradient(ellipse at center, rgba(165, 181, 150, .2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--warm);
+            border: 1px solid var(--caramel);
+            color: var(--mocha);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: .35rem .9rem;
+            border-radius: 99px;
+            margin-bottom: 1.5rem;
+            animation: fadeUp .8s ease both;
+        }
+
+        .hero-badge span.dot {
+            width: 6px;
+            height: 6px;
+            background: var(--forest);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .4
+            }
+        }
+
+        .hero-greeting {
+            font-family: var(--ff-display);
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            animation: fadeUp .8s .15s ease both;
+        }
+
+        .hero-greeting em {
+            color: var(--mocha);
+            font-style: italic;
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--espresso);
+            opacity: .7;
+            max-width: 38ch;
+            margin-bottom: 2rem;
+            animation: fadeUp .8s .3s ease both;
+        }
+
+        /* Typing effect */
+        .typing-wrap {
+            font-family: var(--ff-hand);
+            font-size: 1.4rem;
+            color: var(--forest);
+            margin-bottom: 2.5rem;
+            animation: fadeUp .8s .45s ease both;
+            min-height: 2rem;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: var(--forest);
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink .85s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            background: var(--mocha);
+            color: var(--cream);
+            padding: .8rem 1.8rem;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: .9rem;
+            letter-spacing: .04em;
+            border: 2px solid var(--mocha);
+            transition: background var(--transition), color var(--transition), transform var(--transition);
+            animation: fadeUp .8s .6s ease both;
+        }
+
+        .hero-cta:hover {
+            background: transparent;
+            color: var(--mocha);
+            transform: translateY(-2px);
+        }
+
+        .hero-cta svg {
+            transition: transform var(--transition);
+        }
+
+        .hero-cta:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Hero image side */
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeUp .8s .2s ease both;
+        }
+
+        .hero-photo-wrap {
+            position: relative;
+            width: clamp(260px, 36vw, 440px);
+        }
+
+        .hero-photo-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+            background: linear-gradient(135deg, var(--caramel) 0%, var(--sage) 100%);
+            z-index: -1;
+            animation: morphBlob 8s ease-in-out infinite;
+        }
+
+        @keyframes morphBlob {
+
+            0%,
+            100% {
+                border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+            }
+
+            33% {
+                border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%;
+            }
+
+            66% {
+                border-radius: 55% 45% 60% 40% / 40% 60% 45% 55%;
+            }
+        }
+
+        .hero-photo {
+            width: 100%;
+            border-radius: 55% 45% 50% 50% / 45% 50% 50% 55%;
+            object-fit: cover;
+            aspect-ratio: 1/1.15;
+            background: var(--warm);
+            display: block;
+            animation: morphBlob 8s .5s ease-in-out infinite;
+            /* placeholder gradient */
+            background: linear-gradient(160deg, var(--warm) 0%, var(--caramel) 100%);
+        }
+
+        /* Floating stickers on hero */
+        .sticker {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatSticker 4s ease-in-out infinite;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .sticker:nth-child(2) {
+            top: 5%;
+            right: -8%;
+            animation-delay: .6s;
+            font-size: 1.5rem;
+        }
+
+        .sticker:nth-child(3) {
+            bottom: 10%;
+            left: -10%;
+            animation-delay: 1.2s;
+            font-size: 1.8rem;
+        }
+
+        .sticker:nth-child(4) {
+            top: 50%;
+            right: -12%;
+            animation-delay: 1.8s;
+            font-size: 1.3rem;
+        }
+
+        @keyframes floatSticker {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(5deg);
+            }
+        }
+
+        /* ── SECTION SHARED ─────────────────────────────────────────── */
+        section {
+            padding: 6rem 5rem;
+            position: relative;
+        }
+
+        .section-label {
+            font-family: var(--ff-hand);
+            font-size: 1.1rem;
+            color: var(--caramel);
+            margin-bottom: .5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--ff-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-title em {
+            color: var(--mocha);
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--caramel), var(--sage));
+            border-radius: 99px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ── ABOUT ──────────────────────────────────────────────────── */
+        #about {
+            background: var(--ivory);
+        }
+
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--caramel), transparent);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--cream);
+            border: 1px solid var(--warm);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 4px 24px rgba(74, 46, 26, .06);
+        }
+
+        .about-photo-wrap {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            background: linear-gradient(160deg, var(--warm), var(--caramel));
+            margin-bottom: 1.5rem;
+        }
+
+        .about-photo-wrap .photo-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: linear-gradient(160deg, var(--warm), var(--caramel));
+        }
+
+        .about-name {
+            font-family: var(--ff-display);
+            font-size: 1.4rem;
+            margin-bottom: .3rem;
+        }
+
+        .about-jurusan {
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--mocha);
+            opacity: .8;
+            margin-bottom: 1rem;
+        }
+
+        .about-quote {
+            font-family: var(--ff-hand);
+            font-size: 1.2rem;
+            color: var(--forest);
+            padding-left: 1rem;
+            border-left: 3px solid var(--sage);
+            line-height: 1.5;
+        }
+
+        .about-story p {
+            opacity: .85;
+            margin-bottom: 1.2rem;
+            font-size: 1.02rem;
+        }
+
+        .about-story p:first-of-type::first-letter {
+            font-family: var(--ff-display);
+            font-size: 3.5rem;
+            float: left;
+            line-height: .8;
+            margin: 0 .15em -.1em 0;
+            color: var(--caramel);
+        }
+
+        .personality-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-top: 1.5rem;
+        }
+
+        .chip {
+            background: transparent;
+            border: 1.5px solid var(--caramel);
+            color: var(--mocha);
+            padding: .35rem .9rem;
+            border-radius: 99px;
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .04em;
+            transition: background var(--transition), color var(--transition), transform var(--transition);
+        }
+
+        .chip:hover {
+            background: var(--caramel);
+            color: var(--ivory);
+            transform: scale(1.05);
+        }
+
+        /* ── HOBBIES ────────────────────────────────────────────────── */
+        #hobbies {
+            background: var(--cream);
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .hobby-card {
+            background: var(--ivory);
+            border: 1px solid var(--warm);
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            cursor: default;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-6px) rotate(-1deg);
+            box-shadow: 0 16px 40px rgba(139, 96, 71, .12);
+            border-color: var(--caramel);
+        }
+
+        .hobby-icon {
+            font-size: 2.8rem;
+            margin-bottom: .8rem;
+            display: block;
+        }
+
+        .hobby-title {
+            font-family: var(--ff-display);
+            font-size: 1.1rem;
+            margin-bottom: .4rem;
+        }
+
+        .hobby-desc {
+            font-size: .85rem;
+            opacity: .7;
+        }
+
+        .faves-wrap {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .fave-card {
+            background: var(--warm);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+            transition: transform var(--transition);
+        }
+
+        .fave-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .fave-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .fave-label {
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--mocha);
+            margin-bottom: .25rem;
+        }
+
+        .fave-value {
+            font-family: var(--ff-display);
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        /* Photo Gallery */
+        .gallery-title {
+            font-family: var(--ff-hand);
+            font-size: 1.4rem;
+            color: var(--mocha);
+            margin-bottom: 1.2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 140px);
+            gap: .8rem;
+        }
+
+        .gallery-item {
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            background: var(--warm);
+            transition: transform var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            z-index: 2;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item .photo-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: linear-gradient(160deg, var(--warm) 0%, var(--caramel) 100%);
+        }
+
+        .gallery-item:nth-child(2) .photo-label {
+            background: linear-gradient(160deg, #d4c5b0, #b89a7c);
+        }
+
+        .gallery-item:nth-child(3) .photo-label {
+            background: linear-gradient(160deg, #c5d4b5, #8fa57a);
+        }
+
+        .gallery-item:nth-child(4) .photo-label {
+            background: linear-gradient(160deg, #d4b5b5, #a57a7a);
+        }
+
+        .gallery-item:nth-child(5) .photo-label {
+            background: linear-gradient(160deg, #c5c5d4, #7a7aa5);
+        }
+
+        /* ── CONTACT ────────────────────────────────────────────────── */
+        #contact {
+            background: var(--espresso);
+            color: var(--cream);
+        }
+
+        #contact .section-label {
+            color: var(--caramel);
+        }
+
+        #contact .section-title {
+            color: var(--ivory);
+        }
+
+        #contact .section-title em {
+            color: var(--caramel);
+        }
+
+        #contact .divider {
+            background: linear-gradient(90deg, var(--caramel), var(--blush));
+        }
+
+        #contact p {
+            opacity: .75;
+            max-width: 50ch;
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .75rem 1.6rem;
+            border-radius: 99px;
+            border: 1.5px solid rgba(201, 168, 130, .4);
+            color: var(--warm);
+            text-decoration: none;
+            font-size: .88rem;
+            font-weight: 500;
+            letter-spacing: .04em;
+            transition: border-color var(--transition), background var(--transition), color var(--transition), transform var(--transition);
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .social-btn:hover {
+            background: var(--caramel);
+            border-color: var(--caramel);
+            color: var(--espresso);
+            transform: translateY(-3px);
+        }
+
+        .contact-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            background: var(--caramel);
+            color: var(--espresso);
+            padding: 1rem 2.2rem;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: background var(--transition), transform var(--transition);
+        }
+
+        .contact-cta:hover {
+            background: var(--warm);
+            transform: translateY(-3px);
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────────────── */
+        footer {
+            background: var(--espresso);
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            padding: 2rem 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        footer p {
+            font-size: .8rem;
+            color: rgba(245, 239, 230, .4);
+            font-family: var(--ff-hand);
+            font-size: 1rem;
+        }
+
+        footer .heart {
+            color: var(--blush);
+        }
+
+        /* ── SCROLL REVEAL ──────────────────────────────────────────── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal:nth-child(2) {
+            transition-delay: .1s;
+        }
+
+        .reveal:nth-child(3) {
+            transition-delay: .2s;
+        }
+
+        .reveal:nth-child(4) {
+            transition-delay: .3s;
+        }
+
+        .reveal:nth-child(5) {
+            transition-delay: .4s;
+        }
+
+        /* ── RESPONSIVE ─────────────────────────────────────────────── */
+        @media(max-width:900px) {
+            #home {
+                grid-template-columns: 1fr;
+                padding: 7rem 2rem 4rem;
+                text-align: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .hero-photo-wrap {
+                width: 260px;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 120px);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            footer {
+                padding: 1.5rem 2rem;
+                flex-direction: column;
+                gap: .5rem;
+                text-align: center;
+            }
+
+            .faves-wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:600px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Custom cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#home" class="nav-logo">✦ my corner</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                SMKN 6 Kota Tangerang Selatan Student &nbsp;·&nbsp; Creative Soul
+            </div>
+            <h1 class="hero-greeting">
+                Hi, I'm <em>Maesya Safinatunazza Ghiffari!</em><br>
+                Welcome to my little<br>corner of the internet.
+            </h1>
+            <p class="hero-sub">A curious soul, constantly learning, creating, and finding beauty in the everyday.</p>
+            <div class="typing-wrap" id="typing-text"><span class="typing-cursor"></span></div>
+            <a href="#about" class="hero-cta">
+                Get to know me
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-photo-wrap">
+                <img src="foto-hero.jpg" alt="Maesya Safinatunazza Ghiffari" class="hero-photo">
+                <span class="sticker">🌿</span>
+                <span class="sticker">✨</span>
+                <span class="sticker">🍵</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="reveal">
+                <div class="about-card">
+                    <div class="about-photo-wrap">
+                        <img src="foto-about.jpg" alt="Maesya Safinatunazza Ghiffari"
+                            style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <p class="about-name">Maesya Safinatunazza Ghiffari</p>
+                    <p class="about-jurusan">Broadcasting · SMKN 6 Kota Tangerang Selatan</p>
+                    <blockquote class="about-quote">"She believed she could, so she did."</blockquote>
+                </div>
+            </div>
+
+            <div>
+                <span class="section-label reveal">About Me</span>
+                <h2 class="section-title reveal">The girl behind<br><em>the screen</em></h2>
+                <div class="divider reveal"></div>
+                <div class="about-story reveal">
+                    <p>
+                        Halo! Aku adalah seorang pelajar SMK yang sedang jatuh cinta dengan dunia penyiaran dan media.
+                        Setiap hari adalah kesempatan baru untuk mengeksplorasi kreativitas — dari memegang kamera
+                        pertamaku, mengolah naskah, hingga memahami bagaimana sebuah karya audio visual bisa
+                        menyampaikan pesan yang bermakna dan menginspirasi banyak orang.
+                    </p>
+                    <p>
+                        Di sekolah, aku sedang mendalami <strong>Broadcasting</strong> — dan semakin banyak aku belajar,
+                        semakin aku menyadari betapa luasnya dunia ini. Cita-citaku? Suatu hari, aku ingin membangun
+                        sesuatu yang benar-benar bermanfaat bagi orang-orang di sekitarku.
+                    </p>
+                    <p>
+                        Di luar kelas, kamu bisa menemukan aku sedang menikmati segelas matcha, mendengarkan playlist
+                        baru, atau scrolling Pinterest sambil mencari inspirasi desain yang cantik.
+                    </p>
+                </div>
+                <div class="personality-chips reveal">
+                    <span class="chip">☀️ Extrovert</span>
+                    <span class="chip">🍵 Matcha Lover</span>
+                    <span class="chip">📚 Lifelong Learner</span>
+                    <span class="chip">🌿 Nature Enthusiast</span>
+                    <span class="chip">🎨 Creative Mind</span>
+                    <span class="chip">🌙 Night Owl</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOBBIES -->
+    <section id="hobbies">
+        <span class="section-label reveal">Things I Love</span>
+        <h2 class="section-title reveal">My hobbies &<br><em>interests</em></h2>
+        <div class="divider reveal"></div>
+
+        <div class="hobbies-grid">
+            <div class="hobby-card reveal">
+                <span class="hobby-icon">🎵</span>
+                <p class="hobby-title">Dengerin Musik</p>
+                <p class="hobby-desc">Playlist is my mood. Dari indie folk sampai K-Pop, semua ada tempatnya.</p>
+            </div>
+            <div class="hobby-card reveal">
+                <span class="hobby-icon">🎬</span>
+                <p class="hobby-title">Nonton Film</p>
+                <p class="hobby-desc">Pecinta film dengan genre romance, thriller, dan slice of life.</p>
+            </div>
+            <div class="hobby-card reveal">
+                <span class="hobby-icon">📸</span>
+                <p class="hobby-title">Foto-Foto</p>
+                <p class="hobby-desc">Menangkap momen kecil yang sering terlupakan tapi indah.</p>
+            </div>
+            <div class="hobby-card reveal">
+                <span class="hobby-icon">📱</span>
+                <p class="hobby-title">Baca AU</p>
+                <p class="hobby-desc">Pecinta Alternative Universe di internet, selalu hanyut dalam cerita-cerita seru.
+                </p>
+            </div>
+        </div>
+
+        <!-- Current Faves -->
+        <div class="faves-wrap">
+            <div class="fave-card reveal">
+                <span class="fave-icon">🎧</span>
+                <div>
+                    <p class="fave-label">Lagu Favorit Sekarang</p>
+                    <p class="fave-value">Lagu-lagu NCT dan Tulus</p>
+                </div>
+            </div>
+            <div class="fave-card reveal">
+                <span class="fave-icon">📱</span>
+                <div>
+                    <p class="fave-label">AU yang Lagi Dibaca</p>
+                    <p class="fave-value">at Edinburgh dari iboksuri</p>
+                </div>
+            </div>
+            <div class="fave-card reveal">
+                <span class="fave-icon">🎬</span>
+                <div>
+                    <p class="fave-label">Film Favorit Saat Ini</p>
+                    <p class="fave-value">2125 (Korea)</p>
+                </div>
+            </div>
+            <div class="fave-card reveal">
+                <span class="fave-icon">🍵</span>
+                <div>
+                    <p class="fave-label">Minuman Favorit</p>
+                    <p class="fave-value">Matcha setiap pagi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Photo Gallery -->
+        <p class="gallery-title">📷 Aesthetic Moments</p>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item">
+                <img src="gallery-1.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                    alt="Moment 1">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-2.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                    alt="Moment 2">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-3.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                    alt="Moment 3">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-4.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                    alt="Moment 4">
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-5.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                    alt="Moment 5">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <span class="section-label reveal">Let's Connect</span>
+        <h2 class="section-title reveal">Don't be a stranger,<br><em>say hello!</em></h2>
+        <div class="divider reveal"></div>
+        <p class="reveal">Kamu bisa menemukan aku di berbagai platform di bawah ini. Aku selalu senang terhubung dengan
+            orang-orang baru! 🌸</p>
+
+        <div class="contact-row reveal">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/nzzabliss_?igsh=MWNyem5kOXFldmR1eA==" class="social-btn" target="_blank"
+                rel="noopener">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+                Instagram
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@nazza043?_r=1&_t=ZS-95t98Hkd4ra" class="social-btn" target="_blank"
+                rel="noopener">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.37a8.16 8.16 0 0 0 4.78 1.52V7.42a4.85 4.85 0 0 1-1.01-.73z" />
+                </svg>
+                TikTok
+            </a>
+
+        </div>
+
+        <!-- WhatsApp / Email CTA -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;" class="reveal">
+            <a href="https://wa.me/6281234567890" class="contact-cta" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                </svg>
+                Chat via WhatsApp
+            </a>
+            <a href="mailto:maesyasn@gmail.com" class="contact-cta"
+                style="background:rgba(201,168,130,.2);color:var(--warm);" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                Say Hi via Email
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with <span class="heart">♥</span> & lots of matcha</p>
+        <p style="font-family:'DM Sans',sans-serif;font-size:.8rem;">&copy; 2025 Maesya Safinatunazza Ghiffari · All
+            rights reserved</p>
+    </footer>
+
+    <script>
+        /* ── Custom Cursor ─────────────────────────────────────── */
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('a, button, .hobby-card, .chip').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        /* ── Typing Effect ─────────────────────────────────────── */
+        const phrases = [
+            "Future Broadcaster 🎙️",
+            "Matcha & Camera = Life 🍵",
+            "Learning every single day 📚",
+            "Dream Big, Start Small ✨",
+            "SMKN 6 Kota Tangerang Selatan Proud Student 🌟"
+        ];
+        const el = document.getElementById('typing-text');
+        let pIdx = 0, cIdx = 0, deleting = false;
+
+        function typeLoop() {
+            const current = phrases[pIdx];
+            if (!deleting) {
+                cIdx++;
+                el.innerHTML = current.slice(0, cIdx) + '<span class="typing-cursor"></span>';
+                if (cIdx === current.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
+            } else {
+                cIdx--;
+                el.innerHTML = current.slice(0, cIdx) + '<span class="typing-cursor"></span>';
+                if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; }
+            }
+            setTimeout(typeLoop, deleting ? 55 : 90);
+        }
+        typeLoop();
+
+        /* ── Scroll Reveal ─────────────────────────────────────── */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* ── Active nav highlight ─────────────────────────────── */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+            navLinks.forEach(a => {
+                a.style.opacity = a.getAttribute('href') === '#' + current ? '1' : '0.7';
+            });
+        });
+    </script>
+</body>
+
+</html>
